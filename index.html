@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة تخرج نونتي! 🎁🐾</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --pastel-pink: #f472b6;
+            --pastel-purple: #c084fc;
+            --gift-red: #ef4444;
+            --gift-gold: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%);
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* حاوية اللعبة / المفاجأة */
+        .gift-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .hint-text {
+            font-size: 1.4rem;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+            transition: opacity 0.5s ease;
+            font-weight: bold;
+        }
+
+        /* --- تصميم صندوق الهدية البرمجي --- */
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background: var(--gift-red);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulse 1.5s infinite alternate;
+            z-index: 5;
+        }
+
+        /* غطاء الصندوق */
+        .gift-lid {
+            position: absolute;
+            width: 166px;
+            height: 40px;
+            background: #dc2626;
+            top: -40px;
+            left: -8px;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.5s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+        }
+
+        /* شريط الهدية العمودي والأفقي */
+        .gift-box::before, .gift-lid::before {
+            content: '';
+            position: absolute;
+            background: var(--gift-gold);
+            left: calc(50% - 12px);
+            width: 24px;
+            height: 100%;
+        }
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            background: var(--gift-gold);
+            top: calc(50% - 12px);
+            width: 100%;
+            height: 24px;
+        }
+
+        /* حركة نبض الصندوق قبل الفتح */
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05) rotate(2deg); }
+        }
+
+        /* --- تصميم القطة البرمجية --- */
+        .cute-cat {
+            width: 130px;
+            height: 110px;
+            background: #ffffff;
+            border-radius: 80px 80px 50px 50px;
+            position: absolute;
+            bottom: 20px;
+            left: calc(50% - 65px);
+            box-shadow: 0 5px 0 #cbd5e1;
+            transform: scale(0);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+        }
+
+        .ear {
+            width: 0; height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #ffffff;
+            position: absolute; top: -15px;
+        }
+        .ear.left { left: 8px; transform: rotate(-15deg); }
+        .ear.right { right: 8px; transform: rotate(15deg); }
+
+        .eye {
+            width: 12px; height: 12px;
+            background: #1e293b; border-radius: 50%;
+            position: absolute; top: 45px;
+        }
+        .eye.left { left: 30px; }
+        .eye.right { right: 30px; }
+
+        .nose {
+            width: 10px; height: 6px;
+            background: var(--pastel-pink); border-radius: 50%;
+            position: absolute; top: 62px; left: calc(50% - 5px);
+        }
+
+        .grad-hat {
+            position: absolute;
+            top: -45px; left: 50%;
+            transform: translateX(-50%) scale(0);
+            font-size: 45px;
+            transition: transform 0.5s 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- فقاعة رسالة التخرج --- */
+        .speech-bubble {
+            position: absolute;
+            bottom: 220px;
+            background: #ffffff;
+            color: #1e1b4b;
+            padding: 20px;
+            border-radius: 24px;
+            width: 290px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transform: scale(0);
+            transition: all 0.6s 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: calc(50% - 15px);
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+        }
+
+        /* --- حالة تشغيل الأنميشن (عند الفتح) --- */
+        .opened .gift-box {
+            animation: none;
+            transform: translateY(80px) scale(0.95);
+            background: #b91c1c;
+        }
+
+        .opened .gift-lid {
+            transform: translateY(-120px) rotate(-25deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .opened .cute-cat {
+            transform: translateY(-90px) scale(1.1);
+        }
+
+        .opened .grad-hat {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .opened .speech-bubble {
+            transform: scale(1);
+        }
+
+        .opened .hint-text {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-container" id="giftWrapper" onclick="openGift()">
+        <div class="hint-text" id="hint">اضغطي على الهدية ي نونتي.. 🎁</div>
+        
+        <div class="speech-bubble">
+            ميوووو! 🐾 نونتي صارات أجمل وأذكى خريجة في العالم! كبرتي ورفعتي راسنا، وفخورين فيكِ قد الكون كله! القادم أجمل يا عيوني احبببببببببببببببك ياحمارة ههههههههههه امزح اعشقك مرة حبيبتي 💕🎓
+        </div>
+
+        <div class="gift-box">
+            <div class="gift-lid"></div>
+            
+            <div class="cute-cat">
+                <div class="grad-hat">🎓</div>
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isOpened = false;
+
+        function openGift() {
+            if (isOpened) return; // منع التكرار إذا تم الفتح
+            isOpened = true;
+
+            // إضافة كلاس الأنيميشن
+            document.getElementById('giftWrapper').classList.add('opened');
+
+            // تشغيل تأثير الصوت المبهج برمجياً
+            playSuccessSound();
+        }
+
+        // دالة لتوليد نغمة احتفالية لطيفة (صوت انطلاق ومفاجأة كيوت)
+        function playSuccessSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // النغمة الأولى (تأثير البوب للانفجار)
+                let osc1 = audioCtx.createOscillator();
+                let gain1 = audioCtx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc1.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.2);
+                gain1.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.start();
+                osc1.stop(audioCtx.currentTime + 0.2);
+
+                // النغمة الثانية بعد فترة قصيرة (تأثير ميو القطة اللطيف)
+                setTimeout(() => {
+                    let osc2 = audioCtx.createOscillator();
+                    let gain2 = audioCtx.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(550, audioCtx.currentTime);
+                    osc2.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.3);
+                    gain2.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx.destination);
+                    osc2.start();
+                    osc2.stop(audioCtx.currentTime + 0.35);
+                }, 150);
+
+            } catch (e) {
+                console.log("Audio contexts context needs a user gesture first.");
+            }
+        }
+    </script>
+</body>
+</html>
